@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista2</title>
+    <style>
+        .operacion {
+            color: green;
+            font-size: 32px;
+        }
+        .error {
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+  <h2>Ejemplo de herencia</h2>
+  <form action="/procesarDatos" method="post">
+
+    <div th:object="${operacion}">
+        <label>Ingrese el primer valor:</label>
+        <input type="number" name="valor1" min="0" th:field="*{valor1}">
+        <span th:if="${#fields.hasErrors('valor1')}"
+              th:errors="*{valor1}" class="error"></span>
+    </div>
+    <br>
+    <div th:object="${operacion}">
+        <label>Ingrese el segundo valor:</label>
+        <input type="number" name="valor2" min="0" th:field="*{valor2}">
+        <span th:if="${#fields.hasErrors('valor2')}"
+              th:errors="*{valor2}" class="error"></span>
+    </div>
+    <br>
+    <button type="submit">Calcular</button>
+  </form>
+
+  <div>
+      <span class="operacion" th:utext="${resultado}"></span>
+  </div>
+
+</body>
+</html>

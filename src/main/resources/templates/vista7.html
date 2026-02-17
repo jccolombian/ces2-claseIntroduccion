@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista7</title>
+    <style>
+        .operacion {
+            color: green;
+            font-size: 32px;
+        }
+        .error {
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+<h2>Juego de Adivina el número</h2>
+<form action="/procesarJuego2" method="post">
+
+    <div th:object="${juego}">
+        <label>Adivina un número entre 1 y 10:</label>
+        <input type="number" name="numero" min="1" th:field="*{numero}">
+        <span th:if="${#fields.hasErrors('numero')}"
+              th:errors="*{numero}" class="error"></span>
+    </div>
+    <br>
+    <button type="submit">Adivinar</button>
+</form>
+<br>
+<div>
+    <span class="operacion" th:utext="${resultado}"></span>
+</div>
+</body>
+</html>

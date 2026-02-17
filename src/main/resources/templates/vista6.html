@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista6</title>
+    <style>
+        .operacion {
+            color: green;
+            font-size: 32px;
+        }
+        .error {
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+<h2>Juego de Dados 1</h2>
+<form action="/procesarJuego1" method="post">
+
+    <div th:object="${juego}">
+        <label>Ingrese el nombre del primer jugador:</label>
+        <input type="text" name="jugador1" min="0" th:field="*{jugador1}">
+        <span th:if="${#fields.hasErrors('jugador1')}"
+              th:errors="*{jugador1}" class="error"></span>
+    </div>
+    <br>
+    <div th:object="${juego}">
+        <label>Ingrese el nombre del segundo jugador:</label>
+        <input type="text" name="jugador2" min="0" th:field="*{jugador2}">
+        <span th:if="${#fields.hasErrors('jugador2')}"
+              th:errors="*{jugador2}" class="error"></span>
+    </div>
+    <br>
+    <button type="submit">Lanzar Dados</button>
+</form>
+<br>
+
+
+</body>
+</html>
